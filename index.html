@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Metal & Indie Rock — My Listening Hobby</title>
+  <meta name="description" content="A simple page about my hobby—listening to music, especially metal and indie rock—featuring interactive DOM buttons to change text, add items, and remove elements." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #242424;
+      --text: #e8e8e8;
+      --muted: #a8b0c0;
+      --accent: #707070;
+      --accent-2: #a1a1a1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, #000000, #141516 40%, #141516);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    h1 { font-size: 2rem; margin: 1rem 0 0.25rem; }
+    h2 { font-size: 1.25rem; margin: 0.25rem 0 1rem; color: var(--muted); }
+    h3 { margin: 1.25rem 0 0.5rem; }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid #424242;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+      margin: 1rem 0 1.5rem;
+    }
+    .hero img { display: block; width: 100%; height: auto; }
+    .hero figcaption { padding: .75rem 1rem; color: var(--muted); font-size: .95rem; }
+
+    #about-text {
+      background: var(--card);
+      border: 1px solid #424242;
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid #a1a1a1;
+      background: linear-gradient(180deg, #242424, #303030);
+      color: var(--text);
+      padding: .6rem .9rem;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform .06s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    button:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(124,157,246,.2); }
+    button:active { transform: translateY(1px); }
+    #addTrackBtn { border-color: #a1a1a1; }
+    #removeItemBtn { border-color: var(--accent-2); }
+
+    .playlist ul {
+      background: var(--card);
+      border: 1px solid #424242;
+      border-radius: 12px;
+      padding: .75rem 1rem;
+      list-style: disc inside;
+    }
+    .playlist li + li { margin-top: .35rem; }
+
+    footer { color: var(--muted); text-align: center; margin: 2rem 0 1rem; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      .controls { gap: .5rem; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrapper">
+    <h1>Listening to Music</h1>
+    <h2>Genres I Listen to: Metal &amp; Indie Rock</h2>
+  </header>
+
+  <main class="wrapper">
+    <figure class="hero">
+       <iframe 
+    src="https://assets.pinterest.com/ext/embed.html?id=22166223163689997"
+    title="Pinterest embed showing a favorite metal/indie rock vibe"
+    style="width:100%; max-width:500px; height:600px; border:none; border-radius:12px; display:block; margin:0 auto;"
+    scrolling="no"
+    loading="lazy">
+  </iframe>
+      <figcaption>Turn it up and feel the riffs.</figcaption>
+    </figure>
+
+    <p id="about-text">
+      I unwind by putting on headphones and diving into heavy riffs and dreamy indie tones.
+    </p>
+
+    <div class="controls">
+      <button id="changeTextBtn" type="button">Change Paragraph Text</button>
+      <button id="addTrackBtn" type="button">Add Playlist Item</button>
+      <button id="removeItemBtn" type="button">Remove One Element</button>
+    </div>
+
+    <section class="playlist">
+      <h3>Mini Playlist</h3>
+      <ul id="playlist">
+        <li>Metal: “Points of Authority” — Linkin Park</li>
+        <li>Indie Rock: “Heavenly” — Cigaretts After Sex</li>
+        <li>Indie Rock: “Do I Wanna Know?” — Arctic Monkeys</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrapper">
+    <small>&copy; 2025 My Music Hobby</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
